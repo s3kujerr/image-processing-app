@@ -14,25 +14,18 @@
 
 ---
 
-## Preview Terbaru
-
-Berikut screenshot terbaru yang Anda tambahkan:
-
-![Preview Modul Edge Detection](./Screenshot%202026-03-30%20102856.png)
-
----
-
 ## Daftar Isi
 
 1. [Ringkasan](#ringkasan)
 2. [Kenapa Cypmen](#kenapa-cypmen)
 3. [Modul yang Tersedia](#modul-yang-tersedia)
-4. [Teknologi](#teknologi)
-5. [Struktur Proyek](#struktur-proyek)
-6. [Jalankan di Lokal](#jalankan-di-lokal)
-7. [Build dan Deployment](#build-dan-deployment)
-8. [Privasi dan Catatan](#privasi-dan-catatan)
-9. [Pembuat](#pembuat)
+4. [Galeri Modul](#galeri-modul)
+5. [Teknologi](#teknologi)
+6. [Struktur Proyek](#struktur-proyek)
+7. [Jalankan di Lokal](#jalankan-di-lokal)
+8. [Build dan Deployment](#build-dan-deployment)
+9. [Privasi dan Catatan](#privasi-dan-catatan)
+10. [Pembuat](#pembuat)
 
 ---
 
@@ -74,6 +67,42 @@ Singkatnya:
 | Morphology | `/morphology` | Erosi, dilasi, opening, closing, gradient |
 | FFT | `/fft` | Analisis domain frekuensi dan masking |
 | Transforms | `/transforms` | Resize, rotate, flip, crop, shear, translate |
+
+---
+
+## Galeri Modul
+
+### Beranda (Hero)
+
+![Beranda Hero Cypmen](./docs/readme-images/Screenshot%202026-03-30%20101945.png)
+
+### Navigasi Modul Kategori Tools
+
+![Navigasi Tools](./docs/readme-images/Screenshot%202026-03-30%20102053.png)
+
+### Navigasi Modul Kategori Processing
+
+![Navigasi Processing](./docs/readme-images/Screenshot%202026-03-30%20102045.png)
+
+### Modul Steganografi (Watermark)
+
+![Modul Steganografi Watermark](./docs/readme-images/Screenshot%202026-03-30%20102459.png)
+
+### Modul Pertanian AI (AI Detection)
+
+![Modul Pertanian AI Detection](./docs/readme-images/Screenshot%202026-03-30%20102637.png)
+
+### Modul Edge Detection
+
+![Modul Edge Detection](./docs/readme-images/Screenshot%202026-03-30%20102856.png)
+
+### Grid Modul (Tampilan 1)
+
+![Grid Modul Tampilan 1](./docs/readme-images/Screenshot%202026-03-30%20102027.png)
+
+### Grid Modul (Tampilan 2)
+
+![Grid Modul Tampilan 2](./docs/readme-images/Screenshot%202026-03-30%20102012.png)
 
 ---
 

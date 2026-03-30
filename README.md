@@ -33,6 +33,7 @@
   - [10. Morphological Operations](#10-morphological-operations)
   - [11. FFT & Frequency Domain](#11-fft--frequency-domain)
   - [12. Geometric Transforms](#12-geometric-transforms)
+- [Module Gallery](#module-gallery)
 - [Architecture](#architecture)
 - [Features](#features)
 - [CPMK Coverage](#cpmk-coverage)
@@ -206,6 +207,42 @@ $$X(k) = \sum_{n=0}^{N-1} x(n)\, e^{-j2\pi kn/N}$$
 Rotation matrix:
 
 $$\begin{bmatrix}\cos\theta & -\sin\theta \\ \sin\theta & \cos\theta\end{bmatrix}$$
+
+---
+
+## Module Gallery
+
+### Home Hero
+
+![Cypmen Hero](./docs/readme-images/Screenshot%202026-03-30%20101945.png)
+
+### Tools Category Navigation
+
+![Tools Navigation](./docs/readme-images/Screenshot%202026-03-30%20102053.png)
+
+### Processing Category Navigation
+
+![Processing Navigation](./docs/readme-images/Screenshot%202026-03-30%20102045.png)
+
+### Steganography Module (Watermark)
+
+![Steganography Watermark](./docs/readme-images/Screenshot%202026-03-30%20102459.png)
+
+### Smart Agriculture AI Module (AI Detection)
+
+![Agriculture AI Detection](./docs/readme-images/Screenshot%202026-03-30%20102637.png)
+
+### Edge Detection Module
+
+![Edge Detection Module](./docs/readme-images/Screenshot%202026-03-30%20102856.png)
+
+### Module Grid (View 1)
+
+![Module Grid View 1](./docs/readme-images/Screenshot%202026-03-30%20102027.png)
+
+### Module Grid (View 2)
+
+![Module Grid View 2](./docs/readme-images/Screenshot%202026-03-30%20102012.png)
 
 ---
 
