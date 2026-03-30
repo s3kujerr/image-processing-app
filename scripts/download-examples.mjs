@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Download example images from Unsplash/Pexels for ORAMA.vision modules.
+ * Download example images from Unsplash/Pexels for Cypmen modules.
  * Run: node scripts/download-examples.mjs
  *
  * Uses free, license-friendly sources (Unsplash API / direct Pexels links).

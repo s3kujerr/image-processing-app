@@ -18,21 +18,19 @@ export function TabSwitcher({ tabs, defaultTab, children }: TabSwitcherProps) {
   const [activeTab, setActiveTab] = useState(defaultTab || tabs[0]?.id);
 
   return (
-    <div>
-      {/* Tab Bar */}
-      <div className="flex flex-wrap border-b-3 border-charcoal">
+    <div className="overflow-hidden rounded-[1.1rem] border border-bone/12 bg-charcoal/72 shadow-[0_18px_40px_rgba(0,0,0,0.3)] backdrop-blur-sm">
+      <div className="flex flex-wrap gap-2 border-b border-bone/10 bg-bone/6 p-3">
         {tabs.map((tab) => (
           <button
             key={tab.id}
             onClick={() => setActiveTab(tab.id)}
             className={`
-              px-4 py-3 font-bold uppercase text-sm tracking-wider
-              border-3 border-b-0 border-charcoal transition-all
+              px-4 py-2 font-semibold text-sm rounded-full border transition-all
               flex items-center gap-1.5
               ${
                 activeTab === tab.id
-                  ? "bg-orange-neon text-bone -mb-[3px] border-b-3 border-b-orange-neon z-10"
-                  : "bg-bone-muted text-charcoal-light hover:bg-bone hover:text-charcoal"
+                  ? "bg-orange-neon text-charcoal border-orange-neon shadow-[0_8px_20px_rgba(111,170,54,0.4)]"
+                  : "bg-transparent text-bone-muted border-bone/15 hover:bg-bone/10 hover:text-bone"
               }
             `}
           >
@@ -42,8 +40,7 @@ export function TabSwitcher({ tabs, defaultTab, children }: TabSwitcherProps) {
         ))}
       </div>
 
-      {/* Content */}
-      <div className="p-6 neo-border border-t-0">{children(activeTab)}</div>
+      <div className="p-6">{children(activeTab)}</div>
     </div>
   );
 }

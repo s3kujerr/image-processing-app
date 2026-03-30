@@ -96,7 +96,7 @@ const en = {
 
   /* ── Footer ─────────────────────────────────────── */
   footer: {
-    credit: "ORAMA vision by FIRDAUS SATRIO UTOMO",
+    credit: "CYPMEN vision by KEVAN ALTAF AVANZA",
     copyright: "Digital Image Processing © 2026",
   },
 

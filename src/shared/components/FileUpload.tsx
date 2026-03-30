@@ -228,8 +228,8 @@ export function FileUpload({
           transition-all duration-150
           ${
             isDragging
-              ? "bg-orange-neon/10 shadow-[6px_6px_0px_#FF5F15] border-orange-neon"
-              : "bg-bone hover:bg-bone-muted neo-shadow"
+              ? "bg-orange-neon/14 border-orange-neon shadow-[0_12px_28px_rgba(111,170,54,0.35)]"
+              : "bg-charcoal/65 hover:bg-charcoal/78 border-bone/15"
           }
           ${preview ? "p-2" : "p-8"}
         `}
@@ -261,11 +261,11 @@ export function FileUpload({
           </div>
         ) : (
           <div className="py-8">
-            <Upload className="w-12 h-12 mx-auto mb-4 text-charcoal-light" />
-            <p className="font-bold text-charcoal text-lg">
+            <Upload className="w-12 h-12 mx-auto mb-4 text-bone-muted" />
+            <p className="font-semibold text-bone text-lg">
               {label || t.fileUpload.dropLabel}
             </p>
-            <p className="text-charcoal-light text-sm mt-1 font-mono">
+            <p className="text-bone-muted text-sm mt-1 font-mono">
               {sublabel || t.fileUpload.dropSublabel}
             </p>
             <div className="mt-4 inline-block neo-btn neo-btn-primary text-sm">
@@ -293,7 +293,7 @@ export function FileUpload({
                 disabled={loading !== null}
                 className={`
                   neo-border overflow-hidden transition-all duration-150
-                  bg-bone hover:shadow-[4px_4px_0px_#2DD4A8] hover:border-mint
+                  bg-bone/10 hover:bg-bone/16 hover:shadow-[0_10px_22px_rgba(98,243,212,0.2)] hover:border-mint/60
                   disabled:cursor-wait group
                   ${loading === `ex-${ex.src}` ? "animate-pulse" : ""}
                   ${loading && loading !== `ex-${ex.src}` ? "opacity-50" : ""}
@@ -317,9 +317,8 @@ export function FileUpload({
       {/* ─── URL Input + Sample Images ─── */}
       {showSamples && !preview && (
         <div className="neo-card p-4 space-y-4">
-          {/* URL Input */}
           <div>
-            <p className="text-xs font-black uppercase text-charcoal-light mb-2 tracking-wider">
+            <p className="text-xs font-semibold uppercase text-bone-muted mb-2 tracking-[0.14em]">
               {t.fileUpload.urlLabel}
             </p>
             <div className="flex gap-2">
@@ -353,10 +352,9 @@ export function FileUpload({
             )}
           </div>
 
-          {/* Sample Images */}
           <div>
             <div className="flex items-center justify-between mb-2">
-              <p className="text-xs font-black uppercase text-charcoal-light tracking-wider">
+              <p className="text-xs font-semibold uppercase text-bone-muted tracking-[0.14em]">
                 {t.fileUpload.sampleLabel}
               </p>
               <button
@@ -364,7 +362,7 @@ export function FileUpload({
                   e.stopPropagation();
                   setSampleSeed((s) => s + 1);
                 }}
-                className="text-xs font-bold neo-btn bg-charcoal-light text-bone px-2 py-1 hover:bg-orange-neon transition-colors"
+                className="text-xs font-semibold neo-btn bg-bone/12 text-bone px-2 py-1 hover:bg-bone/20 transition-colors"
                 title="Shuffle"
               >
                 <Shuffle className="w-3.5 h-3.5" />
@@ -381,7 +379,7 @@ export function FileUpload({
                   disabled={loading !== null}
                   className={`
                     neo-border overflow-hidden transition-all duration-150
-                    hover:shadow-[4px_4px_0px_#FF5F15] hover:border-orange-neon
+                    bg-bone/8 hover:bg-bone/14 hover:shadow-[0_10px_22px_rgba(111,170,54,0.28)] hover:border-orange-neon/60
                     disabled:cursor-wait
                     ${loading === sample.id ? "animate-pulse" : ""}
                     ${loading && loading !== sample.id ? "opacity-50" : ""}
@@ -393,7 +391,7 @@ export function FileUpload({
                     className="w-full h-16 object-cover"
                     loading="lazy"
                   />
-                  <div className="bg-charcoal text-bone text-[10px] font-bold p-1 uppercase text-center truncate">
+                  <div className="bg-charcoal/75 text-bone text-[10px] font-semibold p-1 uppercase text-center truncate">
                     {sample.label}
                   </div>
                 </button>

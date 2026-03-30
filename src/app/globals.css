@@ -1,43 +1,60 @@
 @import "tailwindcss";
 
 @theme inline {
-  /* ── Neobrutalism Palette: Dark Teal & Neon Orange ── */
-  --color-teal-dark: #005C53;
-  --color-teal-deep: #003B36;
-  --color-teal-mid: #007A6F;
-  --color-orange-neon: #FF5F15;
-  --color-orange-burnt: #CC4B11;
-  --color-orange-light: #FF8A50;
-  --color-bone: #F5F5DC;
-  --color-bone-muted: #E8E4CE;
-  --color-charcoal: #1A1A1A;
-  --color-charcoal-light: #2D2D2D;
-  --color-mint: #42F5B0;
-  --color-mint-dark: #2BC48A;
-  --color-crimson: #E63946;
-  --color-lavender: #B8A9E8;
+  /* Cinematic dark palette with lime accents */
+  --color-teal-dark: #0e1622;
+  --color-teal-deep: #131f2f;
+  --color-teal-mid: #213246;
+  --color-orange-neon: #9ef65c;
+  --color-orange-burnt: #6cae38;
+  --color-orange-light: #cfff96;
+  --color-bone: #f4f7fd;
+  --color-bone-muted: #cad4e4;
+  --color-charcoal: #0b1220;
+  --color-charcoal-light: #52617a;
+  --color-mint: #62f3d4;
+  --color-mint-dark: #36caa9;
+  --color-crimson: #ff6f84;
+  --color-lavender: #9db1ff;
 
-  /* ── Fonts ── */
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Typography */
+  --font-sans: var(--font-main-sans);
+  --font-mono: var(--font-main-mono);
+  --font-display: var(--font-main-display);
 
-  /* ── Neobrutalism Shadows ── */
-  --shadow-brutal: 5px 5px 0px #1A1A1A;
-  --shadow-brutal-lg: 8px 8px 0px #1A1A1A;
-  --shadow-brutal-orange: 5px 5px 0px #CC4B11;
-  --shadow-brutal-teal: 5px 5px 0px #003B36;
+  /* Shadows */
+  --shadow-brutal: 0 16px 38px rgba(6, 10, 20, 0.35);
+  --shadow-brutal-lg: 0 24px 56px rgba(4, 8, 16, 0.5);
+  --shadow-brutal-orange: 0 12px 28px rgba(113, 177, 60, 0.42);
+  --shadow-brutal-teal: 0 14px 34px rgba(17, 31, 48, 0.55);
 }
 
-/* ── Base Styles ── */
+/* Base styles */
 body {
-  background: var(--color-bone);
-  color: var(--color-charcoal);
-  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  min-height: 100vh;
+  background:
+    radial-gradient(130% 120% at 10% -10%, #2b3548 0%, rgba(22, 33, 49, 0.6) 45%, rgba(8, 12, 20, 0.95) 100%),
+    linear-gradient(160deg, #0e1622 0%, #080d16 100%);
+  color: var(--color-bone);
+  font-family: var(--font-sans), "Segoe UI", sans-serif;
+  overflow-x: clip;
 }
 
-/* ── Neobrutalism Utilities ── */
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-display), var(--font-sans), sans-serif;
+  letter-spacing: -0.03em;
+}
+
+.font-mono {
+  font-family: var(--font-mono), Consolas, monospace;
+}
+
+/* Reusable utilities */
 .neo-border {
-  border: 3px solid var(--color-charcoal);
+  border: 1px solid rgba(11, 18, 32, 0.2);
 }
 
 .neo-shadow {
@@ -49,108 +66,172 @@ body {
 }
 
 .neo-hover {
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 .neo-hover:hover {
-  transform: translate(-3px, -3px);
+  transform: translateY(-6px);
   box-shadow: var(--shadow-brutal-lg);
 }
 
 .neo-card {
-  border: 3px solid var(--color-charcoal);
-  box-shadow: var(--shadow-brutal);
-  background: var(--color-bone);
+  border: 1px solid rgba(244, 247, 253, 0.12);
+  box-shadow: var(--shadow-brutal-teal);
+  background: linear-gradient(
+    155deg,
+    rgba(22, 35, 54, 0.9) 0%,
+    rgba(12, 21, 34, 0.95) 100%
+  );
+  color: var(--color-bone);
+  backdrop-filter: blur(10px);
+  border-radius: 1rem;
 }
 
 .neo-card-teal {
-  border: 3px solid var(--color-charcoal);
-  box-shadow: var(--shadow-brutal);
-  background: var(--color-teal-dark);
+  border: 1px solid rgba(244, 247, 253, 0.16);
+  box-shadow: var(--shadow-brutal-teal);
+  background: linear-gradient(
+    155deg,
+    rgba(20, 38, 59, 0.93) 0%,
+    rgba(10, 25, 42, 0.96) 100%
+  );
+  color: var(--color-bone);
+  border-radius: 1rem;
+}
+
+.neo-card .text-charcoal,
+.neo-card-teal .text-charcoal {
   color: var(--color-bone);
 }
 
+.neo-card .text-charcoal-light,
+.neo-card-teal .text-charcoal-light {
+  color: var(--color-bone-muted);
+}
+
+.neo-card .bg-bone,
+.neo-card-teal .bg-bone {
+  background: rgba(244, 247, 253, 0.08);
+}
+
+.neo-card .bg-bone-muted,
+.neo-card-teal .bg-bone-muted {
+  background: rgba(244, 247, 253, 0.14);
+}
+
+.neo-card .bg-charcoal,
+.neo-card-teal .bg-charcoal {
+  background: rgba(8, 14, 24, 0.9);
+}
+
+.neo-card .neo-border,
+.neo-card-teal .neo-border {
+  border-color: rgba(244, 247, 253, 0.2);
+}
+
 .neo-btn {
-  border: 3px solid var(--color-charcoal);
-  box-shadow: var(--shadow-brutal);
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  padding: 0.75rem 1.5rem;
-  transition: transform 0.1s ease, box-shadow 0.1s ease;
+  border: 1px solid rgba(11, 18, 32, 0.22);
+  border-radius: 999px;
+  box-shadow: 0 10px 24px rgba(8, 13, 22, 0.2);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  padding: 0.65rem 1.3rem;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
 }
 .neo-btn:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: var(--shadow-brutal-lg);
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(6, 10, 18, 0.28);
+  filter: brightness(1.02);
 }
 .neo-btn:active {
-  transform: translate(2px, 2px);
-  box-shadow: none;
+  transform: translateY(0);
 }
 
 .neo-btn-primary {
-  background: var(--color-orange-neon);
-  color: var(--color-bone);
+  background: linear-gradient(
+    120deg,
+    var(--color-orange-neon) 0%,
+    var(--color-orange-light) 100%
+  );
+  color: var(--color-charcoal);
 }
 
 .neo-btn-secondary {
-  background: var(--color-teal-dark);
+  background: linear-gradient(
+    140deg,
+    var(--color-teal-mid) 0%,
+    var(--color-teal-dark) 100%
+  );
   color: var(--color-bone);
 }
 
 .neo-btn-ghost {
-  background: var(--color-bone);
+  background: rgba(244, 247, 253, 0.86);
   color: var(--color-charcoal);
 }
 
 .neo-input {
-  border: 3px solid var(--color-charcoal);
-  box-shadow: 3px 3px 0px var(--color-charcoal);
+  border: 1px solid rgba(244, 247, 253, 0.2);
+  border-radius: 0.85rem;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
   padding: 0.75rem 1rem;
-  background: white;
+  background: rgba(244, 247, 253, 0.09);
+  color: var(--color-bone);
   font-size: 1rem;
   outline: none;
-  transition: box-shadow 0.15s ease;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.neo-input::placeholder {
+  color: rgba(202, 212, 228, 0.8);
 }
 .neo-input:focus {
-  box-shadow: 5px 5px 0px var(--color-orange-neon);
-  border-color: var(--color-orange-neon);
+  border-color: rgba(158, 246, 92, 0.75);
+  box-shadow: 0 0 0 4px rgba(158, 246, 92, 0.22);
 }
 
-/* ── Scrollbar ── */
+/* Scrollbar */
 ::-webkit-scrollbar {
   width: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: var(--color-bone-muted);
+  background: rgba(11, 18, 32, 0.2);
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--color-teal-dark);
-  border: 2px solid var(--color-charcoal);
+  background: linear-gradient(180deg, #2c3d55 0%, #172235 100%);
+  border: 2px solid #0f1623;
 }
 
-/* ── Selection ── */
+/* Selection */
 ::selection {
-  background: var(--color-orange-neon);
+  background: rgba(158, 246, 92, 0.35);
   color: var(--color-bone);
 }
 
-/* ── Marquee animation ── */
+/* Marquee animation */
 @keyframes marquee {
-  0% { transform: translateX(0%); }
-  100% { transform: translateX(-50%); }
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
 }
 .animate-marquee {
-  animation: marquee 20s linear infinite;
+  animation: marquee 22s linear infinite;
 }
 
-/* ── Pulse glow ── */
+/* Pulse glow */
 @keyframes pulse-glow {
-  0%, 100% { box-shadow: 0 0 5px var(--color-orange-neon); }
-  50% { box-shadow: 0 0 20px var(--color-orange-neon), 0 0 40px var(--color-orange-light); }
+  0%,
+  100% {
+    box-shadow: 0 0 0 rgba(158, 246, 92, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 22px rgba(158, 246, 92, 0.45);
+  }
 }
 .animate-pulse-glow {
   animation: pulse-glow 2s ease-in-out infinite;

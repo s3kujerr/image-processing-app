@@ -9,7 +9,7 @@ export default function ForensicsPage() {
   const { t } = useTranslation();
 
   return (
-    <main className="min-h-screen bg-bone px-4 py-10 md:px-8">
+    <main className="min-h-screen px-4 py-10 md:px-8">
       <PageHeader
         icon={<SearchCode className="w-8 h-8" />}
         title={t.forensics.pageTitle}

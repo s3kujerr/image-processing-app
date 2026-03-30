@@ -19,9 +19,9 @@
   <!-- The Letter "O" -->
   <circle cx="240" cy="240" r="64" fill="none" stroke="#1A1A1A" stroke-width="48" />
   
-  <!-- "ORAMA" text overlay in bottom right corner -->
+  <!-- "CYPMEN" text overlay in bottom right corner -->
   <g transform="translate(190, 410)">
     <rect x="-10" y="-36" width="220" height="48" fill="#1A1A1A" />
-    <text x="100" y="-3" font-family="monospace, 'Courier New', Courier, sans-serif" font-weight="900" font-size="32" fill="#FF5F15" text-anchor="middle" letter-spacing="4">ORAMA.VISION</text>
+    <text x="100" y="-3" font-family="monospace, 'Courier New', Courier, sans-serif" font-weight="900" font-size="32" fill="#FF5F15" text-anchor="middle" letter-spacing="4">CYPMEN</text>
   </g>
 </svg>

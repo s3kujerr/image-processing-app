@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useState, useEffect, useRef } from "react";
 import { useTranslation } from "@/shared/i18n/LanguageContext";
@@ -84,6 +85,7 @@ export function Navbar() {
 
   /* close everything on route change */
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setMobileOpen(false);
     setActiveGroup(null);
   }, [pathname]);
@@ -121,11 +123,10 @@ export function Navbar() {
   return (
     <nav
       ref={navRef}
-      className="sticky top-0 z-50 bg-teal-dark neo-border border-t-0 border-x-0"
+      className="sticky top-0 z-50 border-b border-bone/10 bg-charcoal/82 backdrop-blur-xl"
     >
       <div className="max-w-7xl mx-auto px-4">
         <div className="flex items-center justify-between h-16">
-          {/* Logo */}
           <Link
             href="/"
             className="flex items-center gap-2 group"
@@ -134,22 +135,26 @@ export function Navbar() {
               setMobileOpen(false);
             }}
           >
-            <div className="relative flex items-center justify-center w-10 h-10 bg-orange-neon neo-border group-hover:scale-105 transition-transform overflow-hidden">
-              <span className="text-xl font-black text-charcoal z-10 font-mono tracking-tighter">O</span>
-              <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCI+PGNpcmNsZSBjeD0iMjAiIGN5PSIyMCIgcj0iMTgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzExMTExMSIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtZGFzaGFycmF5PSI0IDQiLz48L3N2Zz4=')] opacity-30 animate-[spin_10s_linear_infinite]" />
-              <div className="absolute top-1 right-1 w-2 h-2 bg-bone rounded-full" />
+            <div className="relative flex items-center justify-center w-10 h-10 rounded-2xl border border-bone/20 bg-charcoal/40 shadow-[0_10px_24px_rgba(7,12,22,0.45)] group-hover:scale-105 transition-transform overflow-hidden">
+              <Image
+                src="/cypmen-mark.svg"
+                alt="Cypmen logo"
+                width={36}
+                height={36}
+                className="w-9 h-9"
+                priority
+              />
             </div>
             <div className="flex flex-col leading-none">
-              <span className="text-xl font-black text-orange-neon tracking-wider uppercase">
-                ORAMA
+              <span className="text-xl font-semibold text-bone tracking-wide">
+                CYPMEN
               </span>
-              <span className="text-[10px] font-bold text-bone/70 tracking-[0.2em] ml-0.5">
+              <span className="text-[10px] font-mono text-bone/65 tracking-[0.24em] ml-0.5 uppercase">
                 .vision
               </span>
             </div>
           </Link>
 
-          {/* ═══ Desktop — Category Dropdown Triggers ═══ */}
           <div className="hidden md:flex items-center gap-2">
             {NAV_GROUPS.map((group) => {
               const isOpen = activeGroup === group.key;
@@ -159,41 +164,45 @@ export function Navbar() {
                   key={group.key}
                   onClick={() => toggleDropdown(group.key)}
                   className={`
-                    px-4 py-2 text-sm font-black uppercase tracking-wider
-                    transition-all duration-150 neo-border flex items-center gap-1.5
+                    px-4 py-2 text-sm font-semibold rounded-full
+                    transition-all duration-150 border flex items-center gap-1.5
                     ${
                       isOpen
-                        ? "bg-orange-neon text-bone shadow-[3px_3px_0px_#1A1A1A]"
+                        ? "bg-orange-neon text-charcoal border-orange-neon shadow-[0_10px_22px_rgba(111,170,54,0.42)]"
                         : hasActive
-                          ? "bg-teal-mid text-bone"
-                          : "bg-teal-deep text-bone-muted border-transparent hover:border-charcoal hover:bg-teal-mid hover:text-bone"
+                          ? "bg-bone/10 text-bone border-bone/30"
+                          : "bg-transparent text-bone-muted border-bone/15 hover:bg-bone/10 hover:text-bone hover:border-bone/35"
                     }
                   `}
                 >
-                  <span className="flex items-center justify-center">{group.icon}</span>
+                  <span className="flex items-center justify-center opacity-85">
+                    {group.icon}
+                  </span>
                   {group.label}
-                  <ChevronDown className={`w-3 h-3 ml-0.5 transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`} />
+                  <ChevronDown
+                    className={`w-3 h-3 ml-0.5 transition-transform duration-200 ${
+                      isOpen ? "rotate-180" : ""
+                    }`}
+                  />
                 </button>
               );
             })}
 
-            {/* Language Switcher — desktop */}
             <button
               onClick={toggleLocale}
               title={t.lang.switchTo}
-              className="ml-2 px-3 py-2 text-sm font-black uppercase tracking-wider neo-border bg-charcoal text-bone flex items-center gap-1.5 hover:bg-orange-neon transition-all duration-150"
+              className="ml-1 px-3 py-2 text-sm font-semibold rounded-full border border-bone/20 bg-bone/10 text-bone flex items-center gap-1.5 hover:bg-bone/20 transition-all duration-150"
             >
               <Globe className="w-4 h-4" />
               {t.lang.label}
             </button>
           </div>
 
-          {/* Mobile Toggle */}
           <div className="flex items-center gap-2 md:hidden">
             <button
               onClick={toggleLocale}
               title={t.lang.switchTo}
-              className="neo-btn bg-charcoal text-bone px-2 py-2 text-sm font-black flex items-center gap-1"
+              className="rounded-full border border-bone/20 bg-bone/10 text-bone px-3 py-2 text-sm font-semibold flex items-center gap-1"
             >
               <Globe className="w-4 h-4" />
               {t.lang.label}
@@ -203,7 +212,7 @@ export function Navbar() {
               onClick={() => setMobileOpen((v) => !v)}
               aria-expanded={mobileOpen}
               aria-label={t.nav.toggleMenu}
-              className="neo-btn bg-orange-neon text-bone px-3 py-2 text-sm"
+              className="rounded-full border border-orange-neon/60 bg-orange-neon px-3 py-2 text-charcoal shadow-[0_8px_20px_rgba(126,180,73,0.4)]"
             >
               {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -211,7 +220,6 @@ export function Navbar() {
         </div>
       </div>
 
-      {/* ═══ Desktop Dropdown Panel ═══ */}
       <div
         className={`
           hidden md:grid overflow-hidden
@@ -220,7 +228,7 @@ export function Navbar() {
         `}
       >
         <div className="overflow-hidden">
-          <div className="bg-teal-deep border-t-[3px] border-charcoal">
+          <div className="bg-charcoal/92 backdrop-blur-xl border-t border-bone/10">
             <div className="max-w-7xl mx-auto px-4 py-4">
               <div className="grid grid-cols-5 lg:grid-cols-7 gap-3">
                 {NAV_GROUPS.find((g) => g.key === activeGroup)?.items.map(
@@ -231,19 +239,19 @@ export function Navbar() {
                         key={item.href}
                         href={item.href}
                         className={`
-                          neo-border p-3 transition-all duration-150 block
+                          border p-3 transition-all duration-150 block rounded-xl
                           ${
                             isActive
-                              ? "bg-orange-neon text-bone shadow-[4px_4px_0px_#1A1A1A]"
-                              : "bg-teal-dark text-bone hover:bg-orange-neon hover:shadow-[4px_4px_0px_#1A1A1A]"
+                              ? "border-orange-neon/45 bg-orange-neon/16 text-bone shadow-[0_12px_24px_rgba(0,0,0,0.28)]"
+                              : "border-bone/12 bg-bone/6 text-bone hover:bg-bone/12 hover:border-bone/25"
                           }
                         `}
                       >
                         <div className="text-2xl mb-1">{item.icon}</div>
-                        <div className="font-black text-sm uppercase tracking-tight">
+                        <div className="font-semibold text-sm tracking-tight">
                           {item.label}
                         </div>
-                        <div className="text-[11px] mt-1 opacity-70 font-mono leading-tight">
+                        <div className="text-[11px] mt-1 text-bone-muted font-mono leading-tight">
                           {item.desc}
                         </div>
                       </Link>
@@ -256,20 +264,18 @@ export function Navbar() {
         </div>
       </div>
 
-      {/* ═══ Mobile Menu ═══ */}
       <div
         ref={mobileMenuRef}
         className={`
           md:hidden overflow-hidden
           transition-[max-height,opacity] duration-300 ease-in-out
-          bg-teal-deep border-t-[3px] border-charcoal
+          bg-charcoal/95 border-t border-bone/10
           ${mobileOpen ? "max-h-200 opacity-100" : "max-h-0 opacity-0 border-t-0"}
         `}
       >
         {NAV_GROUPS.map((group) => (
           <div key={group.key}>
-            {/* Group header */}
-            <div className="px-6 py-2 bg-charcoal/40 text-bone-muted text-xs font-black uppercase tracking-widest flex items-center gap-2">
+            <div className="px-6 py-2 bg-bone/7 text-bone-muted text-xs font-semibold uppercase tracking-[0.18em] flex items-center gap-2">
               <span>{group.icon}</span>
               {group.label}
             </div>
@@ -281,17 +287,19 @@ export function Navbar() {
                   href={item.href}
                   onClick={() => setMobileOpen(false)}
                   className={`
-                    flex items-center gap-2 px-6 py-3 text-sm font-bold uppercase tracking-wider
-                    border-b-2 border-charcoal/20
+                    flex items-center gap-2 px-6 py-3 text-sm font-semibold
+                    border-b border-bone/10
                     transition-colors duration-150
                     ${
                       isActive
-                        ? "bg-orange-neon text-bone"
-                        : "text-bone-muted hover:bg-orange-neon hover:text-bone"
+                        ? "bg-orange-neon/18 text-bone"
+                        : "text-bone-muted hover:bg-bone/10 hover:text-bone"
                     }
                   `}
                 >
-                  <span className="flex items-center justify-center opacity-80">{item.icon}</span>
+                  <span className="flex items-center justify-center opacity-80">
+                    {item.icon}
+                  </span>
                   {item.label}
                 </Link>
               );

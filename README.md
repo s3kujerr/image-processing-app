@@ -1,6 +1,6 @@
 <div align="center">
 
-  <h1>ORAMA.vision</h1>
+  <h1>Cypmen</h1>
 
   <p><strong>Modular Digital Image Processing Web Application</strong></p>
 
@@ -43,7 +43,7 @@
 
 ## Overview
 
-**ORAMA.vision** is a modular Digital Image Processing web application built with **Next.js 16**, **React 19**, **TypeScript 5**, and **Tailwind CSS v4**. All processing runs entirely **client-side** — no images are ever uploaded to any server, no backend is required.
+**Cypmen** is a modular Digital Image Processing web application built with **Next.js 16**, **React 19**, **TypeScript 5**, and **Tailwind CSS v4**. All processing runs entirely **client-side** — no images are ever uploaded to any server, no backend is required.
 
 The application features a **neo-brutalist** UI design and implements 12 fully interactive modules covering steganography, computer vision, image enhancement, forensic analysis, frequency-domain processing, geometric transforms, and more. Each module is self-contained with its own processing library, React hooks, and UI components.
 
@@ -288,4 +288,4 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ## Author
 
-**FIRDAUS SATRIO UTOMO** — Digital Image Processing 2026
+**KEVAN ALTAF AVANZA** — Digital Image Processing 2026

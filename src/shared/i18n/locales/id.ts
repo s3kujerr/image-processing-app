@@ -98,7 +98,7 @@ const id: TranslationKeys = {
 
   /* ── Footer ─────────────────────────────────────── */
   footer: {
-    credit: "ORAMA vision oleh FIRDAUS SATRIO UTOMO",
+    credit: "CYPMEN vision by KEVAN ALTAF AVANZA",
     copyright: "Pengolahan Citra Digital © 2026",
   },
 

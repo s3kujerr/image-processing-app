@@ -1,24 +1,30 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, JetBrains_Mono } from "next/font/google";
+import { IBM_Plex_Mono, Manrope, Sora } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/shared/components/Navbar";
 import { Footer } from "@/shared/components/Footer";
 import { Providers } from "./providers";
 
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-geist-sans",
+const manrope = Manrope({
+  variable: "--font-main-sans",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "500", "600", "700", "800"],
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-geist-mono",
+const sora = Sora({
+  variable: "--font-main-display",
   subsets: ["latin"],
-  weight: ["400", "500", "700"],
+  weight: ["500", "600", "700", "800"],
+});
+
+const ibmPlexMono = IBM_Plex_Mono({
+  variable: "--font-main-mono",
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
 });
 
 export const metadata: Metadata = {
-  title: "ORAMA Vision — Image Processing Hub",
+  title: "CYPMEN Vision — Image Processing Hub",
   description:
     "Modular image processing toolkit: Steganography, Smart Agriculture AI, Document Scanner, Enhancement Advisor & Image Forensics",
 };
@@ -31,11 +37,11 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${spaceGrotesk.variable} ${jetbrainsMono.variable} antialiased`}
+        className={`${manrope.variable} ${sora.variable} ${ibmPlexMono.variable} antialiased`}
       >
         <Providers>
           <Navbar />
-          <main className="min-h-screen bg-bone">{children}</main>
+          <main className="min-h-screen">{children}</main>
           <Footer />
         </Providers>
       </body>
